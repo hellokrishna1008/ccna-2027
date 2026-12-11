@@ -21,9 +21,7 @@ jobs:
           git config user.name "OpenBot"
           git config user.email "bot@openbot.local"
           git add index.html sw.js
-          git commit -m "Add CCNA campaign site
-
-Co-authored-by: OpenBot <335604065+openbotgit[bot]@users.noreply.github.com>" || echo "nothing to commit"
+          git commit -m "Add CCNA campaign site" -m "Co-authored-by: OpenBot <335604065+openbotgit[bot]@users.noreply.github.com>" || echo "nothing to commit"
           git push
       - name: Enable GitHub Pages
         env:
