@@ -1,0 +1,1284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3efe4">
+<title>CCNA Campaign 2027</title>
+<meta name="description" content="A quiet 14-week CCNA 200-301 study campaign: XP, weekly gates, mock bosses and domain mastery.">
+<style>
+:root{
+  --paper:#f3efe4;
+  --paper-2:#ece6d8;
+  --card:#fbf8f0;
+  --ink:#1e1c16;
+  --ink-2:#454236;
+  --muted:#6f6a5b;
+  --line:#d6cfbd;
+  --line-2:#c2b9a2;
+  --brass:#7c6a3c;
+  --brass-soft:#e9e0c9;
+  --green:#3d6247;
+  --green-soft:#e2e9df;
+  --amber:#8a6226;
+  --amber-soft:#f1e7d2;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --r:12px;
+  --shadow:0 1px 0 rgba(30,28,22,.04),0 10px 30px -22px rgba(30,28,22,.45);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{color-scheme:light;-webkit-text-size-adjust:100%}
+body{
+  margin:0;font-family:var(--sans);font-size:16px;line-height:1.55;color:var(--ink);
+  background-color:var(--paper);
+  background-image:radial-gradient(rgba(30,28,22,.055) 1px,transparent 1px);
+  background-size:18px 18px;
+  padding-bottom:calc(78px + env(safe-area-inset-bottom));
+}
+@media(min-width:900px){body{padding-bottom:40px}}
+h1,h2,h3,p,ul,ol{margin:0}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em}
+button{font:inherit;color:inherit}
+a{color:var(--brass)}
+svg{display:block}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;z-index:100;background:var(--ink);color:var(--paper);padding:8px 12px;border-radius:8px;text-decoration:none}
+.skip:focus{left:8px}
+
+/* header */
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:rgba(243,239,228,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;letter-spacing:-.02em;font-size:16px}
+.brand-mark{display:grid;place-items:center;width:26px;height:26px;border:1px solid var(--ink);border-radius:50%;color:var(--ink)}
+.brand em{font-style:normal;color:var(--muted);font-weight:500}
+.topbar-meta{display:flex;align-items:center;gap:6px;min-width:0}
+.chip{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line-2);border-radius:999px;padding:5px 9px;background:var(--card);color:var(--ink-2);white-space:nowrap}
+.chip-brass{border-color:var(--brass);color:var(--brass)}
+@media(max-width:620px){.chip-level{display:none}}
+
+/* tabs */
+.tabs{position:fixed;bottom:0;left:0;right:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;background:rgba(251,248,240,.97);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));backdrop-filter:blur(10px)}
+.tab{appearance:none;background:none;border:0;border-radius:10px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;letter-spacing:.02em;color:var(--muted);cursor:pointer}
+.tab svg{width:20px;height:20px}
+.tab[aria-current="page"]{color:var(--ink);background:var(--paper-2)}
+@media(min-width:900px){
+  .tabs{position:static;max-width:1080px;margin:14px auto 0;border:1px solid var(--line);border-radius:14px;padding:4px;grid-template-columns:repeat(5,max-content);justify-content:start;gap:2px}
+  .tab{flex-direction:row;padding:8px 14px;font-size:13px}
+  .tab svg{width:17px;height:17px}
+}
+
+/* layout */
+main{max-width:1080px;margin:0 auto;padding:18px 16px 40px}
+.screen-head{margin:6px 0 16px}
+.screen-head h1{font-size:28px;margin-top:2px}
+.label{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow)}
+.stack{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--muted)}
+.small{font-size:12px;color:var(--muted)}
+.good{color:var(--green);font-weight:600}
+.warn{color:var(--amber)}
+.card-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.section-title{font-size:18px;margin:24px 0 10px;display:flex;align-items:baseline;gap:10px}
+.section-title::after{content:"";flex:1;height:1px;background:var(--line-2)}
+.grid-2{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:760px){.grid-2{grid-template-columns:1fr 1fr}}
+
+/* hero and stats */
+.hero{padding:20px}
+.hero-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hero-num{font-size:64px;font-weight:800;letter-spacing:-.05em;line-height:1;margin:8px 0 6px;font-variant-numeric:tabular-nums}
+.hero-num small{font-size:16px;font-weight:600;letter-spacing:0;color:var(--muted);margin-left:6px}
+.hero-sub{font-size:14px;color:var(--ink-2)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.stat{padding:12px 14px;display:flex;flex-direction:column;gap:5px}
+.stat .value{font-size:18px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.stat .small{line-height:1.4}
+@media(min-width:760px){.stats{grid-template-columns:repeat(3,1fr)}}
+
+/* progress */
+.progress{height:9px;border-radius:999px;background:var(--paper-2);border:1px solid var(--line);overflow:hidden}
+.progress>i{display:block;height:100%;background:var(--brass);border-radius:999px;transition:width .3s}
+.progress.green>i{background:var(--green)}
+.progress.thin{height:5px}
+
+/* buttons */
+.btn{appearance:none;font-weight:600;font-size:15px;border-radius:10px;border:1px solid var(--ink);padding:10px 16px;cursor:pointer;background:transparent;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:background .15s,color .15s,border-color .15s,transform .05s}
+.btn:active{transform:translateY(1px)}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn.solid:hover{background:var(--ink-2)}
+.btn.ghost{border-color:var(--line-2);color:var(--ink-2);background:var(--card)}
+.btn.ghost:hover{border-color:var(--ink-2)}
+.btn.brass{background:var(--brass);border-color:var(--brass);color:#fff}
+.btn.sm{font-size:13px;padding:6px 10px;border-radius:8px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.icon-btn{appearance:none;background:var(--paper);border:1px solid var(--line-2);border-radius:50%;width:34px;height:34px;display:grid;place-items:center;cursor:pointer;font-size:14px;line-height:1;flex:none}
+
+/* next action */
+.action{border-color:var(--brass);box-shadow:0 0 0 1px var(--brass),var(--shadow)}
+.action h2{font-size:22px;margin:4px 0 2px}
+.action-meta{font-size:13px;color:var(--muted)}
+.action-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.action-row .btn.solid{flex:1;min-width:130px}
+.tag-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tag{font-family:var(--mono);font-size:9.5px;text-transform:uppercase;letter-spacing:.08em;border:1px solid var(--line-2);border-radius:999px;padding:2px 7px;color:var(--muted);white-space:nowrap}
+.tag.current,.tag.brass{color:var(--brass);border-color:var(--brass);background:var(--brass-soft)}
+.tag.done,.tag.passed{color:var(--green);border-color:var(--green);background:var(--green-soft)}
+.tag.failed,.tag.repeated{color:var(--amber);border-color:var(--amber);background:var(--amber-soft)}
+.tag.locked{border-style:dashed}
+
+/* block chips */
+.block-group{margin-top:12px}
+.block-group>.label{margin-bottom:6px}
+.block-grid{display:flex;flex-wrap:wrap;gap:6px}
+.block-chip{position:relative;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line-2);border-radius:999px;background:var(--card);padding:5px 10px;font-size:12.5px;color:var(--ink-2);cursor:pointer;user-select:none;line-height:1.3}
+.block-chip input{position:absolute;opacity:0;width:1px;height:1px}
+.block-chip.done{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+.block-chip.done span{text-decoration:line-through;text-decoration-thickness:1px}
+.block-chip.disabled{opacity:.45;cursor:not-allowed}
+.block-chip:focus-within{outline:3px solid var(--brass);outline-offset:2px}
+
+/* campaign map */
+.phase{margin-top:26px}
+.phase:first-of-type{margin-top:8px}
+.phase-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:1.5px solid var(--ink);padding-bottom:6px;margin-bottom:4px}
+.phase-head h2{font-size:17px}
+.week-list{display:flex;flex-direction:column}
+.week-node{display:grid;grid-template-columns:38px 1fr;gap:10px;text-align:left;background:none;border:0;padding:7px 0;cursor:pointer;align-items:start;position:relative;border-radius:8px}
+.week-node::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:1px;background:var(--line-2)}
+.week-node:first-child::before{top:24px}
+.week-node:last-child::before{bottom:calc(100% - 24px)}
+.week-marker{position:relative;z-index:1;width:37px;height:37px;border-radius:50%;border:1.5px solid var(--line-2);background:var(--paper);display:grid;place-items:center;font-family:var(--mono);font-size:12px;font-weight:700;color:var(--muted);margin-top:5px;flex:none}
+.week-node.current .week-marker{border-color:var(--brass);color:var(--brass);background:var(--brass-soft)}
+.week-node.done .week-marker{background:var(--green);border-color:var(--green);color:#fff}
+.week-node.locked .week-marker{opacity:.55;border-style:dashed}
+.week-card{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;flex:1;transition:background .12s,border-color .12s;min-width:0}
+.week-node:hover .week-card{background:var(--paper-2)}
+.week-node.current .week-card{border-color:var(--brass);box-shadow:0 0 0 1px var(--brass)}
+.week-node.done .week-card{border-color:var(--green)}
+.week-node.locked .week-card{opacity:.62}
+.week-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.week-top strong{font-size:15px}
+.week-dates{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+.week-top .tag{margin-left:auto}
+.week-meta{font-size:12.5px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.mini-progress{height:4px;background:var(--paper-2);border-radius:999px;overflow:hidden}
+.mini-progress i{display:block;height:100%;background:var(--brass)}
+.week-node.done .mini-progress i{background:var(--green)}
+.gate-pill{display:inline-flex;align-items:center;gap:4px;font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.06em;border-radius:4px;padding:1px 5px;border:1px solid var(--line-2);color:var(--muted);white-space:nowrap}
+.gate-pill.passed{color:var(--green);border-color:var(--green)}
+.gate-pill.failed{color:var(--amber);border-color:var(--amber)}
+.gate-pill.override{color:var(--brass);border-color:var(--brass)}
+.gate-pill.repeated{color:var(--amber);border-style:dashed}
+
+/* week sheet */
+.sheet-wrap{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.sheet-backdrop{position:absolute;inset:0;background:rgba(30,28,22,.45)}
+.sheet{position:relative;width:100%;max-width:640px;max-height:88vh;overflow:auto;overscroll-behavior:contain;background:var(--card);border:1px solid var(--line-2);border-radius:18px 18px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom));animation:sheetIn .18s ease-out}
+.sheet:focus{outline:none}
+@media(min-width:720px){.sheet-wrap{align-items:center}.sheet{border-radius:16px;max-height:82vh;padding:24px}}
+@keyframes sheetIn{from{transform:translateY(14px);opacity:.55}to{transform:none;opacity:1}}
+body.no-scroll{overflow:hidden}
+.sheet-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
+.sheet-head-text{flex:1;min-width:0}
+.sheet-head h2{font-size:23px;margin-top:2px}
+.week-topics{font-size:14.5px;color:var(--ink-2)}
+.week-lab{font-size:13.5px;margin-top:10px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.week-progress{display:flex;flex-direction:column;gap:6px;margin:14px 0 4px}
+.week-progress .row{justify-content:space-between;font-size:12.5px;color:var(--muted)}
+.notice{border:1px solid var(--amber);background:var(--amber-soft);border-radius:10px;padding:10px 12px;font-size:13.5px;margin:12px 0}
+
+/* gate */
+.gate-box{margin-top:18px;border:1px solid var(--line-2);border-radius:12px;padding:14px;background:var(--paper)}
+.gate-box.passed{border-color:var(--green);background:var(--green-soft)}
+.gate-box.failed{border-color:var(--amber);background:var(--amber-soft)}
+.gate-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.gate-status{margin-left:auto;font-family:var(--mono);font-size:9.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.gate-label{font-weight:600;font-size:14.5px}
+.gate-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.override-note{margin-top:10px;border-left:2px solid var(--brass);padding:2px 0 2px 10px;font-size:13.5px}
+.override-form{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+
+/* fields */
+.field{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--ink-2);min-width:0}
+.field>span{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.field em{font-style:normal;color:var(--line-2)}
+.field input,.field textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);border:1px solid var(--line-2);border-radius:8px;padding:8px 10px;width:100%}
+.field input:focus-visible,.field textarea:focus-visible{outline:3px solid var(--brass);outline-offset:1px;border-color:var(--brass)}
+input[type=number]{font-variant-numeric:tabular-nums}
+
+/* bosses */
+.boss-list{display:flex;flex-direction:column;gap:14px}
+.boss{display:flex;flex-direction:column;gap:12px}
+.boss.beaten{border-color:var(--green)}
+.boss-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.boss-head h2{font-size:21px;margin-top:2px}
+.boss-target{font-family:var(--mono);font-size:24px;font-weight:700;color:var(--brass);text-align:right;line-height:1}
+.boss-target span{display:block;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-top:4px}
+.boss-inputs{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.boss-inputs .field{flex:1;min-width:120px}
+.boss-domains summary{cursor:pointer;font-size:13px;color:var(--ink-2);padding:4px 0}
+.domain-inputs{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:8px}
+@media(min-width:720px){.domain-inputs{grid-template-columns:repeat(5,1fr)}}
+.boss-result{font-size:14px;border-top:1px dashed var(--line);padding-top:10px;display:flex;flex-direction:column;gap:8px}
+.check{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;cursor:pointer}
+.check input{margin-top:3px;width:16px;height:16px;accent-color:var(--brass);flex:none}
+
+/* mastery */
+.mastery-list{display:flex;flex-direction:column}
+.mastery-row{padding:14px 0;border-bottom:1px solid var(--line)}
+.mastery-row:last-child{border-bottom:0}
+.mastery-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.mastery-name{font-weight:600;font-size:14.5px}
+.mastery-head .weight{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mastery-head .pct{margin-left:auto;font-family:var(--mono);font-weight:700;font-size:15px}
+.weight-track{max-width:100%}
+.weight-track .progress{height:13px}
+.weak-card{border-color:var(--brass);background:var(--brass-soft)}
+.weak-card h2{font-size:20px;margin-bottom:4px}
+
+/* badges */
+.badge-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(min-width:720px){.badge-grid{grid-template-columns:repeat(5,1fr)}}
+.badge{border:1px dashed var(--line-2);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:3px;background:transparent;color:var(--muted);min-height:86px}
+.badge.earned{border-style:solid;border-color:var(--brass);background:var(--brass-soft);color:var(--ink)}
+.badge-mark{font-family:var(--mono);font-size:14px;color:var(--brass);line-height:1}
+.badge-name{font-weight:600;font-size:13px;line-height:1.25}
+.badge-hint{font-size:11.5px;line-height:1.35}
+
+/* log */
+.table-wrap{overflow-x:auto;padding:0}
+.log-table{width:100%;border-collapse:collapse;font-size:13px;min-width:540px}
+.log-table th{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line-2);white-space:nowrap;font-weight:500}
+.log-table td{padding:8px 12px;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}
+.log-table tr:last-child td{border-bottom:0}
+.log-table td:first-child{font-weight:700}
+.save-panel{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.save-actions{display:flex;gap:8px;flex-wrap:wrap}
+.save-actions label.btn{cursor:pointer}
+.reset-warn{border:1px solid var(--amber);background:var(--amber-soft);border-radius:8px;padding:8px 10px;font-size:13px}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translate(-50%,8px);background:var(--ink);color:var(--paper);padding:9px 14px;border-radius:9px;font-size:13.5px;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:60;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-width:900px){.toast{bottom:24px}}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="5" cy="12" r="2.3"/><circle cx="19" cy="5" r="2.3"/><circle cx="19" cy="19" r="2.3"/><path d="M7.2 11 16.8 6M7.2 13l9.6 5"/></svg>
+    </span>
+    <span class="brand-name">CCNA <em>Campaign</em></span>
+  </div>
+  <div class="topbar-meta">
+    <span class="chip" id="topCountdown">– days</span>
+    <span class="chip chip-brass chip-level" id="topLevel">Level 1</span>
+  </div>
+</header>
+<nav class="tabs" aria-label="Sections">
+  <button class="tab" data-screen="today" aria-current="page">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg>
+    <span>Today</span>
+  </button>
+  <button class="tab" data-screen="map">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 19c4 0 3-10 7-10s3 6 9 4"/><circle cx="4" cy="19" r="1.7"/><circle cx="11" cy="9" r="1.7"/><circle cx="20" cy="13" r="1.7"/></svg>
+    <span>Map</span>
+  </button>
+  <button class="tab" data-screen="bosses">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.2-7 10-4-1.8-7-5.4-7-10V6l7-3z"/><path d="M9.5 12l1.8 1.8 3.4-3.6"/></svg>
+    <span>Bosses</span>
+  </button>
+  <button class="tab" data-screen="mastery">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 19V10M12 19V5M19 19v-6"/></svg>
+    <span>Mastery</span>
+  </button>
+  <button class="tab" data-screen="log">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h9"/></svg>
+    <span>Log</span>
+  </button>
+</nav>
+<main id="main">
+  <section class="screen" id="screen-today" aria-labelledby="todayTitle">
+    <div class="screen-head"><p class="label">CCNA 200-301 · v2.0</p><h1 id="todayTitle">Today</h1></div>
+    <div id="todayBody" class="stack"></div>
+  </section>
+  <section class="screen" id="screen-map" aria-labelledby="mapTitle" hidden>
+    <div class="screen-head"><p class="label">10 Jan – 20 Apr 2027</p><h1 id="mapTitle">Campaign map</h1></div>
+    <div id="mapBody"></div>
+  </section>
+  <section class="screen" id="screen-bosses" aria-labelledby="bossesTitle" hidden>
+    <div class="screen-head"><p class="label">Four mocks, four checkpoints</p><h1 id="bossesTitle">Bosses</h1></div>
+    <div id="bossesBody" class="boss-list"></div>
+  </section>
+  <section class="screen" id="screen-mastery" aria-labelledby="masteryTitle" hidden>
+    <div class="screen-head"><p class="label">Weighted to the real exam</p><h1 id="masteryTitle">Mastery</h1></div>
+    <div id="masteryBody"></div>
+  </section>
+  <section class="screen" id="screen-log" aria-labelledby="logTitle" hidden>
+    <div class="screen-head"><p class="label">One line per week</p><h1 id="logTitle">Log</h1></div>
+    <div id="logBody"></div>
+  </section>
+</main>
+<div class="sheet-wrap" id="sheetWrap" hidden>
+  <div class="sheet-backdrop" data-act="close-sheet"></div>
+  <div class="sheet" id="weekSheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" tabindex="-1">
+    <div id="sheetBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+<noscript><p style="padding:16px">This app needs JavaScript. Nothing is sent anywhere; it runs entirely in your browser.</p></noscript>
+<script>
+"use strict";
+// ---------- constants ----------
+const STORE_KEY = "ccna-campaign-2027-v1";
+const START_DATE = "2027-01-10";
+const EXAM_DATE = "2027-04-17";
+const PLAN_END = "2027-04-20";
+const MS_DAY = 86400000;
+const LEVEL_XP = 300;
+const LEVEL_NAMES = ["Packet Rookie","Subnet Slinger","VLAN Wrangler","Route Runner","Service Sentinel","Security Sorter","Lab Boss","CCNA"];
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+const DOMAINS = [
+  { id:"infra",     name:"Infrastructure & Connectivity", short:"Infrastructure", weight:25, week:2 },
+  { id:"switching", name:"Switching & Network Access",    short:"Switching",      weight:25, week:3 },
+  { id:"routing",   name:"IP Routing",                     short:"Routing",        weight:20, week:5 },
+  { id:"services",  name:"Services & Security",            short:"Services",       weight:20, week:9 },
+  { id:"aiops",     name:"AI & Network Operations",        short:"AI & Ops",       weight:10, week:11 }
+];
+
+const PHASES = [
+  { n:1, name:"Foundations & switching", weeks:[1,2,3,4] },
+  { n:2, name:"Routing, services & security", weeks:[5,6,7,8,9] },
+  { n:3, name:"Access, wireless & operations", weeks:[10,11,12] },
+  { n:4, name:"Consolidation", weeks:[13,14] }
+];
+
+const BLOCK_TYPES = {
+  theory: { label:"Theory hour", hours:1, xp:25 },
+  lab:    { label:"Lab hour", hours:1, xp:40 },
+  sat:    { label:"Saturday lab + review", hours:4, xp:60 },
+  sun:    { label:"Sunday flashcards", hours:1, xp:20 }
+};
+
+const WEEKS = [
+  { n:1, dates:"10–16 Jan", start:"2027-01-10",
+    topics:"Network components, topologies, OSI and TCP/IP, cabling, TCP vs UDP, subnetting basics.",
+    lab:"Packet Tracer tour; build a two-switch topology.",
+    domains:["infra"], gate:null },
+  { n:2, dates:"17–23 Jan", start:"2027-01-17",
+    topics:"IPv4 addressing and subnetting drills, IPv6 addressing, EUI-64.",
+    lab:"Subnetting drills, fifteen minutes a day.",
+    domains:["infra"],
+    gate:{ label:"20 subnetting questions in 10 minutes at 90%", short:"Subnetting · 20 in 10 at 90%" } },
+  { n:3, dates:"24–30 Jan", start:"2027-01-24",
+    topics:"Switching concepts, VLANs, 802.1Q trunks, voice and native VLANs.",
+    lab:"VLANs and trunks across two switches.",
+    domains:["switching"], gate:null },
+  { n:4, dates:"31 Jan–6 Feb", start:"2027-01-31",
+    topics:"LACP EtherChannel, SVIs, CDP and LLDP, Rapid PVST+ and its guards.",
+    lab:"EtherChannel plus STP failover.",
+    domains:["switching"], gate:null },
+  { n:5, dates:"7–13 Feb", start:"2027-02-07",
+    topics:"Routing table, longest prefix match, administrative distance, static routes for IPv4 and IPv6, floating static.",
+    lab:"Four-router static design.",
+    domains:["routing"], gate:null },
+  { n:6, dates:"14–20 Feb", start:"2027-02-14",
+    topics:"Single-area OSPFv2, cost tuning.",
+    lab:"Three-router OSPF. Book the exam this week.",
+    domains:["routing"],
+    gate:{ label:"Book the exam this week", short:"Exam booked" } },
+  { n:7, dates:"21–27 Feb", start:"2027-02-21",
+    topics:"OSPFv3, HSRP and VRRP status.",
+    lab:"Four-router routing lab, under 45 minutes, no notes.",
+    domains:["routing"],
+    gate:{ label:"Four-router routing lab, under 45 minutes, no notes", short:"Routing lab · under 45 min" } },
+  { n:8, dates:"28 Feb–6 Mar", start:"2027-02-28",
+    topics:"DHCP client, server and relay; DNS records; NAT and PAT.",
+    lab:"Full mock 1.",
+    domains:["services","infra"],
+    gate:{ label:"Mock 1 · target 60%", short:"Mock 1 · 60%", mock:"mock1" } },
+  { n:9, dates:"7–13 Mar", start:"2027-03-07",
+    topics:"IPv4 ACLs, AAA with TACACS+ and RADIUS, SFTP and SCP, IPsec concepts.",
+    lab:"Standard and extended ACLs plus NAT.",
+    domains:["services"], gate:null },
+  { n:10, dates:"14–20 Mar", start:"2027-03-14",
+    topics:"Layer 2 security: DHCP snooping, dynamic ARP inspection, storm control, RA guard, port security. Wireless principles, RF and interference.",
+    lab:"Mock 2.",
+    domains:["switching","infra"],
+    gate:{ label:"Mock 2 · target 70%", short:"Mock 2 · 70%", mock:"mock2" } },
+  { n:11, dates:"21–27 Mar", start:"2027-03-21",
+    topics:"Hypervisors, VMs and containers; agentic AI and prompts; SNMP, syslog, Ansible.",
+    lab:"Mock 3.",
+    domains:["aiops","infra"],
+    gate:{ label:"Mock 3 · target 75%", short:"Mock 3 · 75%", mock:"mock3" } },
+  { n:12, dates:"28 Mar–3 Apr", start:"2027-03-28",
+    topics:"Weak-area repair from mock analytics. Rebuild every failed lab.",
+    lab:"Mock 4.",
+    domains:["routing","switching","services","aiops"],
+    gate:{ label:"Mock 4 · target 80%", short:"Mock 4 · 80%", mock:"mock4" } },
+  { n:13, dates:"4–10 Apr", start:"2027-04-04",
+    topics:"Full blueprint pass, command recall, two timed mocks at exam pace.",
+    lab:"Two exam-pace mocks.",
+    domains:["infra","switching","routing","services","aiops"],
+    gate:{ label:"Two timed mocks at exam pace, 80%+ twice", short:"Exam pace · 80%+ twice" } },
+  { n:14, dates:"11–17 Apr", start:"2027-04-11",
+    topics:"Taper: one mock on Monday, then notes and weak spots only. No new topics after Wednesday.",
+    lab:"Exam · Saturday 17 April 2027.",
+    domains:["infra","switching","routing","services","aiops"], gate:null, exam:true }
+];
+
+const MOCKS = [
+  { id:"mock1", n:1, week:8,  target:60 },
+  { id:"mock2", n:2, week:10, target:70 },
+  { id:"mock3", n:3, week:11, target:75 },
+  { id:"mock4", n:4, week:12, target:80, final:true }
+];
+
+// ---------- small helpers ----------
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+}
+function pad2(n){ return String(n).padStart(2,"0"); }
+function dayKey(d){ return `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`; }
+function parseDay(k){ const [y,m,d] = k.split("-").map(Number); return new Date(y, m-1, d, 12); }
+function addDays(d,n){ const x = new Date(d); x.setDate(x.getDate()+n); return x; }
+function daysBetween(a,b){ return Math.round((parseDay(b) - parseDay(a)) / MS_DAY); }
+function fmtDay(k){ const [y,m,d] = k.split("-").map(Number); return `${d} ${MONTHS[m-1]} ${y}`; }
+function fmtStamp(iso){
+  if(!iso) return "";
+  const d = new Date(iso);
+  if(isNaN(d)) return "";
+  return `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+}
+function todayKey(){
+  const p = new URLSearchParams(location.search).get("today");
+  if(p && /^\d{4}-\d{2}-\d{2}$/.test(p)) return p;
+  return dayKey(new Date());
+}
+function plural(n, word){ return `${n} ${word}${n === 1 ? "" : "s"}`; }
+
+// ---------- plan structure ----------
+const _blocks = new Map();
+function weekBlocks(n){
+  if(!_blocks.has(n)){
+    const out = [];
+    for(let i = 1; i <= 5; i++) out.push({ id:`w${n}-theory-${i}`, type:"theory", label:`Theory ${i}`, short:`Theory ${i}` });
+    for(let i = 1; i <= 5; i++) out.push({ id:`w${n}-lab-${i}`, type:"lab", label:`Lab ${i}`, short:`Lab ${i}` });
+    out.push({ id:`w${n}-sat`, type:"sat", label:"Saturday lab + review", short:"Sat lab" });
+    out.push({ id:`w${n}-sun`, type:"sun", label:"Sunday flashcards", short:"Flashcards" });
+    _blocks.set(n, out);
+  }
+  return _blocks.get(n);
+}
+function phaseOf(n){ return (PHASES.find(p => p.weeks.includes(n)) || PHASES[0]).n; }
+function weekDef(n){ return WEEKS[n-1]; }
+const ALL_BLOCK_IDS = new Set(WEEKS.flatMap(w => weekBlocks(w.n)).map(b => b.id));
+
+// ---------- state ----------
+function defaultState(){
+  return { v:1, blocks:{}, gates:{}, mocks:{}, createdAt:new Date().toISOString(), updatedAt:null };
+}
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    if(raw){
+      const parsed = JSON.parse(raw);
+      if(parsed && parsed.v === 1) return Object.assign(defaultState(), parsed);
+    }
+  }catch(e){ /* storage can be unavailable; the app still runs in memory */ }
+  return defaultState();
+}
+let state = loadState();
+
+function save(){
+  state.updatedAt = new Date().toISOString();
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){ /* ignore quota or private mode */ }
+}
+
+function isDone(id){ return !!(state.blocks[id] && state.blocks[id].done); }
+function toggleBlock(id, done){
+  if(done) state.blocks[id] = { done:true, at:new Date().toISOString() };
+  else delete state.blocks[id];
+  save();
+  render();
+}
+
+// ---------- progress ----------
+function xpTotal(){
+  let xp = 0;
+  for(const w of WEEKS) for(const b of weekBlocks(w.n)) if(isDone(b.id)) xp += BLOCK_TYPES[b.type].xp;
+  return xp;
+}
+function levelInfo(){
+  const xp = xpTotal();
+  const maxIdx = LEVEL_NAMES.length - 1;
+  const idx = Math.min(maxIdx, Math.floor(xp / LEVEL_XP));
+  const max = idx === maxIdx;
+  const into = max ? 0 : xp - idx * LEVEL_XP;
+  return { xp, level: idx + 1, name: LEVEL_NAMES[idx], into, need: LEVEL_XP, pct: max ? 100 : Math.round(into / LEVEL_XP * 100), max };
+}
+function weekHours(n){
+  return weekBlocks(n).reduce((sum,b) => sum + (isDone(b.id) ? BLOCK_TYPES[b.type].hours : 0), 0);
+}
+function weekLabs(n){
+  return weekBlocks(n).filter(b => (b.type === "lab" || b.type === "sat") && isDone(b.id)).length;
+}
+function weekDoneCount(n){ return weekBlocks(n).filter(b => isDone(b.id)).length; }
+function weekDone(n){ return weekDoneCount(n) === weekBlocks(n).length; }
+function labCount(){
+  let c = 0;
+  for(const w of WEEKS) for(const b of weekBlocks(w.n)) if((b.type === "lab" || b.type === "sat") && isDone(b.id)) c += 1;
+  return c;
+}
+
+// ---------- streak ----------
+function completionDays(){
+  const set = new Set();
+  for(const [id, rec] of Object.entries(state.blocks)){
+    if(rec && rec.done && rec.at && ALL_BLOCK_IDS.has(id)) set.add(dayKey(new Date(rec.at)));
+  }
+  return set;
+}
+function streakInfo(){
+  const days = completionDays();
+  const today = todayKey();
+  if(!days.size) return { current:0, best:0, tokens:0, frozen:[], frozenThisMonth:0 };
+  const sorted = [...days].sort();
+  let d = parseDay(sorted[0]);
+  const end = parseDay(today);
+  const tokensByMonth = {};
+  let streak = 0, best = 0;
+  const frozen = [];
+  while(d <= end){
+    const k = dayKey(d);
+    const month = k.slice(0,7);
+    if(!(month in tokensByMonth)) tokensByMonth[month] = 0;
+    if(days.has(k)){
+      streak += 1;
+      if(streak % 10 === 0 && tokensByMonth[month] < 2) tokensByMonth[month] += 1;
+    }else if(k === today){
+      // today is still open: no break yet
+    }else if(streak > 0 && tokensByMonth[month] > 0){
+      tokensByMonth[month] -= 1;
+      frozen.push(k);
+    }else{
+      streak = 0;
+    }
+    if(streak > best) best = streak;
+    d = addDays(d,1);
+  }
+  const month = today.slice(0,7);
+  return { current:streak, best, tokens:tokensByMonth[month] || 0, frozen, frozenThisMonth:frozen.filter(k => k.startsWith(month)).length };
+}
+
+// ---------- gates and phases ----------
+function gateState(n){
+  const def = weekDef(n).gate || null;
+  const rec = state.gates[n] || {};
+  return {
+    status: rec.status || "pending",
+    at: rec.at || null,
+    override: rec.override || null,
+    repeated: !!rec.repeated,
+    repeatedAt: rec.repeatedAt || null,
+    def
+  };
+}
+function gateStatusLabel(g){
+  if(g.status === "passed") return "Passed";
+  if(g.override) return "Override";
+  if(g.status === "failed") return g.repeated ? "Repeated · open" : "Not passed yet";
+  return g.repeated ? "Repeated · open" : "Open";
+}
+function setGate(n, status){
+  const g = state.gates[n] || (state.gates[n] = {});
+  g.status = status;
+  g.at = new Date().toISOString();
+  if(status === "passed") g.override = null;
+  save();
+  render();
+  toast(status === "passed"
+    ? `Week ${n} gate passed.`
+    : `Week ${n} gate recorded as not passed yet. You can repeat the week or record an override.`);
+}
+function repeatWeek(n){
+  const g = state.gates[n] || (state.gates[n] = {});
+  g.status = "pending";
+  g.at = null;
+  g.repeated = true;
+  g.repeatedAt = new Date().toISOString();
+  save();
+  render();
+  toast(`Week ${n} repeated. The gate is open again; record a new result when you have one.`);
+}
+function setOverride(n, reason){
+  const g = state.gates[n] || (state.gates[n] = {});
+  g.override = { reason, at:new Date().toISOString() };
+  save();
+  render();
+}
+function phaseLocked(p){
+  const phase = PHASES.find(x => x.n === p) || PHASES[0];
+  const first = phase.weeks[0];
+  for(const w of WEEKS){
+    if(w.n >= first) break;
+    if(!w.gate) continue;
+    const g = state.gates[w.n];
+    if(g && g.status === "failed" && !g.override) return { locked:true, by:w.n };
+  }
+  return { locked:false };
+}
+function weekState(n){
+  if(phaseLocked(phaseOf(n)).locked) return "locked";
+  if(weekDone(n)) return "done";
+  if(n === currentWeek()) return "current";
+  return "upcoming";
+}
+function currentWeek(){
+  const t = todayKey();
+  if(t < START_DATE) return 1;
+  if(t > PLAN_END) return 14;
+  return Math.min(14, Math.max(1, Math.floor(daysBetween(START_DATE, t) / 7) + 1));
+}
+function countdownInfo(){
+  const t = todayKey();
+  return {
+    toExam: Math.max(0, daysBetween(t, EXAM_DATE)),
+    toStart: daysBetween(t, START_DATE),
+    started: t >= START_DATE,
+    examPassed: t > EXAM_DATE
+  };
+}
+function nextAction(){
+  const cw = currentWeek();
+  const lock = phaseLocked(phaseOf(cw));
+  if(lock.locked) return { kind:"locked", week:cw, by:lock.by };
+  let n = cw;
+  while(n <= 14 && weekDone(n)) n += 1;
+  if(n > 14) n = 14;
+  const block = weekBlocks(n).find(b => !isDone(b.id));
+  if(block) return { kind:"block", week:n, block };
+  const g = gateState(n);
+  if(weekDef(n).gate && g.status !== "passed" && !g.override) return { kind:"gate", week:n };
+  return { kind:"done", week:n };
+}
+
+// ---------- mocks ----------
+function mockPass(m){
+  const rec = state.mocks[m.id];
+  return !!(rec && rec.actual != null && rec.actual >= m.target);
+}
+function syncMockGate(mockId){
+  const m = MOCKS.find(x => x.id === mockId);
+  const rec = state.mocks[mockId];
+  const week = WEEKS.find(w => w.gate && w.gate.mock === mockId);
+  if(!m || !week || !rec || rec.actual == null) return;
+  const g = state.gates[week.n] || (state.gates[week.n] = {});
+  g.status = rec.actual >= m.target ? "passed" : "failed";
+  g.at = rec.at || new Date().toISOString();
+  g.source = "mock";
+}
+function saveMock(id){
+  const card = document.querySelector(`[data-boss="${id}"]`);
+  if(!card) return;
+  const actualEl = card.querySelector("[data-mock-actual]");
+  const rawActual = actualEl.value.trim();
+  let actual = null;
+  if(rawActual !== ""){
+    const num = Number(rawActual);
+    if(!Number.isFinite(num) || num < 0 || num > 100){ toast("Enter a mock score from 0 to 100."); actualEl.focus(); return; }
+    actual = Math.round(num);
+  }
+  const domains = {};
+  card.querySelectorAll("[data-mock-domain]").forEach(inp => {
+    const v = inp.value.trim();
+    if(v === "") return;
+    const num = Number(v);
+    if(Number.isFinite(num) && num >= 0 && num <= 100) domains[inp.dataset.mockDomain] = Math.round(num);
+  });
+  state.mocks[id] = Object.assign({}, state.mocks[id], { actual, domains, at:new Date().toISOString() });
+  syncMockGate(id);
+  save();
+  render();
+  toast(actual == null ? "Mock cleared." : "Mock recorded.");
+}
+function labsRebuiltAll(){
+  const failed = MOCKS.filter(m => { const rec = state.mocks[m.id]; return rec && rec.actual != null && rec.actual < m.target; });
+  return failed.length > 0 && failed.every(m => state.mocks[m.id].repaired);
+}
+function campaignComplete(){
+  const gatesOk = WEEKS.filter(w => w.gate).every(w => { const g = gateState(w.n); return g.status === "passed" || !!g.override; });
+  const final = state.mocks.mock4;
+  return gatesOk && !!(final && final.actual != null && final.actual >= 80);
+}
+
+// ---------- mastery ----------
+function masteryFor(domainId){
+  let total = 0, done = 0;
+  for(const w of WEEKS){
+    if(!w.domains.includes(domainId)) continue;
+    for(const b of weekBlocks(w.n)){
+      total += 1;
+      if(isDone(b.id)) done += 1;
+    }
+  }
+  const blockPct = total ? Math.round(done / total * 100) : 0;
+  let corr = null;
+  for(const m of MOCKS){
+    const rec = state.mocks[m.id];
+    if(rec && rec.domains && rec.domains[domainId] != null) corr = { n:m.n, score:rec.domains[domainId] };
+  }
+  const pct = corr ? Math.round(blockPct * 0.4 + corr.score * 0.6) : blockPct;
+  return { blockPct, pct, corr };
+}
+function weakestDomain(masteryMap){
+  return DOMAINS.reduce((a,b) => masteryMap[a.id].pct <= masteryMap[b.id].pct ? a : b);
+}
+
+// ---------- badges ----------
+const BADGES = [
+  { id:"first-lab",   name:"First lab",        hint:"Complete a lab block",                        test:() => labCount() >= 1 },
+  { id:"ten-labs",    name:"Ten labs",         hint:"Complete ten lab blocks",                     test:() => labCount() >= 10 },
+  { id:"subnet-gate", name:"Subnet slinger",   hint:"Pass the week 2 gate",                        test:() => gateState(2).status === "passed" },
+  { id:"boss-down",   name:"Boss down",        hint:"Score a mock at or above its target",         test:() => MOCKS.some(mockPass) },
+  { id:"streak-7",    name:"Seven days",       hint:"A 7-day streak",                              test:d => d.streak.best >= 7 },
+  { id:"streak-30",   name:"Thirty days",      hint:"A 30-day streak",                             test:d => d.streak.best >= 30 },
+  { id:"phase-1",     name:"Foundations done", hint:"Every block in Phase 1",                      test:() => [1,2,3,4].every(weekDone) },
+  { id:"exam-booked", name:"Seat booked",      hint:"Pass the week 6 gate",                        test:() => gateState(6).status === "passed" },
+  { id:"labs-rebuilt",name:"Labs rebuilt",     hint:"Rebuild every failed lab after a mock",       test:() => labsRebuiltAll() },
+  { id:"campaign",    name:"Campaign complete",hint:"All gates passed and the final boss beaten",  test:() => campaignComplete() }
+];
+
+function derive(){
+  const level = levelInfo();
+  const streak = streakInfo();
+  const mastery = {};
+  for(const d of DOMAINS) mastery[d.id] = masteryFor(d.id);
+  const ctx = { level, streak, mastery };
+  const badges = BADGES.map(b => ({ id:b.id, name:b.name, hint:b.hint, earned:!!b.test(ctx) }));
+  return { level, streak, mastery, badges };
+}
+// ---------- ui state ----------
+let openWeekN = null;
+let overrideDraft = false;
+let lastFocus = null;
+let resetArmed = false;
+let toastTimer = null;
+
+// ---------- render ----------
+function render(){
+  const d = derive();
+  renderTopbar(d);
+  renderToday(d);
+  renderMap();
+  renderBosses();
+  renderMastery(d);
+  renderLog();
+  if(openWeekN !== null) renderSheet(openWeekN);
+}
+
+function renderTopbar(d){
+  const c = countdownInfo();
+  document.getElementById("topCountdown").textContent = c.examPassed ? "Exam passed" : `${c.toExam} days`;
+  document.getElementById("topLevel").textContent = d.level.max ? "CCNA" : `L${d.level.level} · ${d.level.name}`;
+}
+
+function renderToday(d){
+  const c = countdownInfo(), n = currentWeek(), w = weekDef(n), na = nextAction();
+  const lvl = d.level, st = d.streak;
+  const earned = d.badges.filter(b => b.earned).length;
+  const remaining = weekBlocks(n).filter(b => !isDone(b.id));
+  const parts = [];
+
+  parts.push(`<section class="hero card">
+    <div class="hero-top">
+      <p class="label">Exam · Saturday 17 April 2027</p>
+      <span class="tag ${c.started ? "current" : ""}">${c.started ? `Week ${n} of 14` : "Starts 10 Jan 2027"}</span>
+    </div>
+    <p class="hero-num">${c.toExam}<small>days to go</small></p>
+    <p class="hero-sub">${c.started
+      ? `Week ${n} · Phase ${phaseOf(n)} · ${w.dates}`
+      : `The campaign opens on 10 January 2027${c.toStart > 0 ? ` · in ${c.toStart} days` : ""}. You can start early.`}</p>
+  </section>`);
+
+  parts.push(`<div class="stats">
+    <div class="stat card">
+      <p class="label">Level ${lvl.level}${lvl.max ? " · top" : ""}</p>
+      <p class="value">${lvl.name}</p>
+      <div class="progress"><i style="width:${lvl.pct}%"></i></div>
+      <p class="small">${lvl.max ? `${lvl.xp} XP · CCNA level` : `${lvl.into} / ${lvl.need} XP to next · ${lvl.xp} total`}</p>
+    </div>
+    <div class="stat card">
+      <p class="label">Streak</p>
+      <p class="value">${plural(st.current, "day")}</p>
+      <p class="small">Best ${st.best}. ${st.tokens} of 2 freezes left this month; a 10-day streak earns one.</p>
+    </div>
+    <div class="stat card">
+      <p class="label">Badges</p>
+      <p class="value">${earned} / ${d.badges.length}</p>
+      <p class="small">Earned for real work, not time served.</p>
+    </div>
+  </div>`);
+
+  if(na.kind === "locked"){
+    parts.push(`<section class="action card">
+      <p class="label">Next action</p>
+      <h2>Phase ${phaseOf(na.week)} is locked</h2>
+      <p class="action-meta">Week ${na.by}'s gate has not passed. Repeat that week, pass the gate, or record an override with a reason.</p>
+      <div class="action-row"><button class="btn solid" data-act="open-week" data-week="${na.by}">Open week ${na.by}</button></div>
+    </section>`);
+  }else if(na.kind === "block"){
+    const b = na.block, t = BLOCK_TYPES[b.type], wd = weekDef(na.week);
+    parts.push(`<section class="action card">
+      <p class="label">Next action · Week ${na.week}</p>
+      <h2>${b.label}</h2>
+      <p class="action-meta">${t.hours} hour${t.hours === 1 ? "" : "s"} · ${t.xp} XP · ${wd.dates}</p>
+      <div class="tag-row">${wd.domains.map(id => { const dom = DOMAINS.find(x => x.id === id); return `<span class="tag">${dom.short}</span>`; }).join("")}</div>
+      <div class="action-row">
+        <button class="btn solid" data-act="done-block" data-block="${b.id}">Done</button>
+        <button class="btn ghost" data-act="open-week" data-week="${na.week}">Open week</button>
+      </div>
+    </section>`);
+  }else if(na.kind === "gate"){
+    const g = gateState(na.week);
+    parts.push(`<section class="action card">
+      <p class="label">Next action · Week ${na.week}</p>
+      <h2>Record the gate</h2>
+      <p class="action-meta">${g.def ? g.def.label : ""}</p>
+      <div class="action-row"><button class="btn solid" data-act="open-week" data-week="${na.week}">Open week ${na.week}</button></div>
+    </section>`);
+  }else{
+    parts.push(`<section class="action card">
+      <p class="label">Next action</p>
+      <h2>Week ${na.week} is clear</h2>
+      <p class="action-meta">Every block is logged. Review the map, or take the gate if it is still open.</p>
+      <div class="action-row"><button class="btn ghost" data-act="open-week" data-week="${na.week}">Open week ${na.week}</button></div>
+    </section>`);
+  }
+
+  parts.push(`<section class="card">
+    <div class="card-head">
+      <p class="label">This week · ${w.dates}</p>
+      <span class="small">${weekHours(n)} / 15 h · ${weekDoneCount(n)} / 12 blocks</span>
+    </div>
+    <div class="progress thin"><i style="width:${Math.round(weekDoneCount(n) / 12 * 100)}%"></i></div>
+    ${remaining.length ? blockGroupsHtml(n, weekState(n) === "locked", true) : `<p class="muted" style="margin-top:10px">Every block this week is logged. Nice.</p>`}
+  </section>`);
+
+  document.getElementById("todayBody").innerHTML = parts.join("");
+}
+
+function blockGroupsHtml(n, disabled, onlyRemaining){
+  const groups = [
+    { type:"theory", label:"Theory hours" },
+    { type:"lab", label:"Lab hours" },
+    { type:"sat", label:"Saturday" },
+    { type:"sun", label:"Sunday" }
+  ];
+  return groups.map(grp => {
+    let blocks = weekBlocks(n).filter(b => b.type === grp.type);
+    if(onlyRemaining) blocks = blocks.filter(b => !isDone(b.id));
+    if(!blocks.length) return "";
+    return `<div class="block-group">
+      <p class="label">${grp.label}</p>
+      <div class="block-grid">${blocks.map(b => blockChip(b, disabled)).join("")}</div>
+    </div>`;
+  }).join("");
+}
+function blockChip(b, disabled){
+  const done = isDone(b.id);
+  const t = BLOCK_TYPES[b.type];
+  return `<label class="block-chip ${done ? "done" : ""} ${disabled ? "disabled" : ""}" title="${t.hours}h · ${t.xp} XP">
+    <input type="checkbox" data-block="${b.id}" ${done ? "checked" : ""} ${disabled ? "disabled" : ""}>
+    <span>${b.short}</span>
+  </label>`;
+}
+
+function renderMap(){
+  document.getElementById("mapBody").innerHTML = PHASES.map(p => `<section class="phase">
+    <div class="phase-head"><p class="label">Phase ${p.n}</p><h2>${p.name}</h2></div>
+    <div class="week-list">${p.weeks.map(weekNodeHtml).join("")}</div>
+  </section>`).join("");
+}
+function weekNodeHtml(n){
+  const w = weekDef(n), s = weekState(n), g = gateState(n);
+  const done = weekDoneCount(n);
+  const stateTag = s === "done" ? "Done" : s === "current" ? "This week" : s === "locked" ? "Locked" : "Upcoming";
+  const gateHtml = w.gate ? `<span class="gate-pill ${g.override ? "override" : g.status}">Gate · ${g.override ? "override" : g.status === "passed" ? "passed" : g.status === "failed" ? "not yet" : "open"}</span>` : "";
+  return `<button class="week-node ${s}" data-act="open-week" data-week="${n}" aria-label="Week ${n}, ${w.dates}, ${stateTag}">
+    <span class="week-marker" aria-hidden="true">${n}</span>
+    <span class="week-card">
+      <span class="week-top"><strong>Week ${n}</strong><span class="week-dates">${w.dates}</span><span class="tag ${s === "current" ? "current" : s === "done" ? "done" : s === "locked" ? "locked" : ""}">${stateTag}</span></span>
+      <span class="week-meta"><span>${done} / 12 blocks</span><span>${weekHours(n)} h</span>${gateHtml}${g.repeated ? `<span class="gate-pill repeated">Repeated</span>` : ""}</span>
+      <span class="mini-progress"><i style="width:${Math.round(done / 12 * 100)}%"></i></span>
+    </span>
+  </button>`;
+}
+
+function renderBosses(){
+  document.getElementById("bossesBody").innerHTML = MOCKS.map(mockCardHtml).join("");
+}
+function mockCardHtml(m){
+  const rec = state.mocks[m.id] || {};
+  const actual = rec.actual;
+  const passed = actual != null && actual >= m.target;
+  let result;
+  if(actual == null){
+    result = `<p class="muted">Not fought yet. Sit a full timed mock, then record the score here.</p>`;
+  }else if(passed){
+    result = `<p class="good">Beaten. ${actual}% against a ${m.target}% target.</p>`;
+  }else{
+    const entries = Object.entries(rec.domains || {});
+    let weak = "";
+    if(entries.length){
+      const [id, score] = entries.reduce((a,b) => a[1] <= b[1] ? a : b);
+      const dom = DOMAINS.find(d => d.id === id);
+      weak = `<p class="warn">Weakest domain: ${dom.name} at ${score}%.</p>
+        <div class="row"><button class="btn sm ghost" data-act="open-week" data-week="${dom.week}">Open week ${dom.week}</button>
+        <button class="btn sm ghost" data-act="open-week" data-week="12">Repair week 12</button></div>`;
+    }
+    result = `<p class="warn">Holds the line at ${actual}% against ${m.target}%. Not a failure: you know where the weak spot is now.</p>
+      ${weak}
+      <label class="check"><input type="checkbox" data-repair="${m.id}" ${rec.repaired ? "checked" : ""}> Rebuilt every failed lab from this mock</label>`;
+  }
+  return `<article class="boss card ${passed ? "beaten" : ""}" data-boss="${m.id}">
+    <header class="boss-head">
+      <div>
+        <p class="label">Boss ${m.n} · Week ${m.week}${m.final ? " · Final boss" : ""}</p>
+        <h2>Mock ${m.n}</h2>
+      </div>
+      <div class="boss-target">${m.target}%<span>target</span></div>
+    </header>
+    <div class="boss-inputs">
+      <label class="field"><span>Actual score</span><input data-mock-actual type="number" min="0" max="100" inputmode="numeric" value="${actual != null ? actual : ""}" placeholder="–"></label>
+      <button class="btn solid" data-act="save-mock" data-mock="${m.id}">Record</button>
+    </div>
+    <details class="boss-domains">
+      <summary>Domain breakdown <span class="muted">optional</span></summary>
+      <div class="domain-inputs">
+        ${DOMAINS.map(d => `<label class="field"><span>${d.short} <em>${d.weight}%</em></span><input type="number" min="0" max="100" inputmode="numeric" data-mock-domain="${d.id}" value="${rec.domains && rec.domains[d.id] != null ? rec.domains[d.id] : ""}" placeholder="–"></label>`).join("")}
+      </div>
+    </details>
+    <div class="boss-result">${result}</div>
+  </article>`;
+}
+
+function renderMastery(d){
+  const mastery = d.mastery;
+  const weak = weakestDomain(mastery);
+  const weakDef = DOMAINS.find(x => x.id === weak.id);
+  document.getElementById("masteryBody").innerHTML = `
+    <section class="card weak-card">
+      <p class="label">Weakest bar</p>
+      <h2>${weakDef.name} · ${mastery[weak.id].pct}%</h2>
+      <p style="font-size:13.5px;color:var(--ink-2);margin-top:4px">The matching ground is week ${weakDef.week}. A low bar is information, not a verdict.</p>
+      <div class="row" style="margin-top:10px"><button class="btn sm solid" data-act="open-week" data-week="${weakDef.week}">Open week ${weakDef.week}</button></div>
+    </section>
+    <section class="card" style="margin-top:12px">
+      <div class="mastery-list">
+        ${DOMAINS.map(dom => {
+          const m = mastery[dom.id];
+          return `<div class="mastery-row">
+            <div class="mastery-head">
+              <span class="mastery-name">${dom.name}</span>
+              <span class="weight">${dom.weight}% of exam</span>
+              <span class="pct">${m.pct}%</span>
+            </div>
+            <div class="weight-track" style="width:${dom.weight / 25 * 100}%">
+              <div class="progress" role="progressbar" aria-label="${dom.name} mastery" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${m.pct}"><i style="width:${m.pct}%"></i></div>
+            </div>
+            <p class="small" style="margin-top:4px">${m.corr ? `Adjusted by Mock ${m.corr.n} (${m.corr.score}%) · study estimate ${m.blockPct}%` : "From completed study blocks"}</p>
+          </div>`;
+        }).join("")}
+      </div>
+    </section>
+    <h2 class="section-title">Field badges</h2>
+    <div class="badge-grid">
+      ${d.badges.map(b => `<div class="badge ${b.earned ? "earned" : ""}">
+        <span class="badge-mark" aria-hidden="true">${b.earned ? "✓" : "○"}</span>
+        <span class="badge-name">${b.name}</span>
+        <span class="badge-hint">${b.earned ? "Earned" : b.hint}</span>
+      </div>`).join("")}
+    </div>`;
+}
+
+function weakestAsOf(weekN){
+  let last = null;
+  for(const m of MOCKS){
+    if(m.week > weekN) break;
+    const rec = state.mocks[m.id];
+    if(rec && rec.domains && Object.keys(rec.domains).length) last = rec.domains;
+  }
+  if(!last) return "–";
+  const [id] = Object.entries(last).reduce((a,b) => a[1] <= b[1] ? a : b);
+  return (DOMAINS.find(d => d.id === id) || {}).short || "–";
+}
+
+function renderLog(){
+  const rows = WEEKS.map(w => {
+    const mock = MOCKS.find(m => m.week === w.n);
+    const rec = mock ? state.mocks[mock.id] : null;
+    const mockText = rec && rec.actual != null ? `${rec.actual}%` : "–";
+    return `<tr>
+      <td>W${w.n}</td>
+      <td>${w.dates}</td>
+      <td>${weekHours(w.n)} / 15</td>
+      <td>${weekLabs(w.n)}</td>
+      <td>${mockText}</td>
+      <td>${weakestAsOf(w.n)}</td>
+    </tr>`;
+  }).join("");
+  const lastChange = state.updatedAt ? fmtStamp(state.updatedAt) : "nothing logged yet";
+  document.getElementById("logBody").innerHTML = `
+    <div class="table-wrap card">
+      <table class="log-table">
+        <thead><tr><th>Week</th><th>Dates</th><th>Hours</th><th>Labs</th><th>Mock</th><th>Weakest</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+    <section class="save-panel card">
+      <p class="label">Your save file</p>
+      <p style="font-size:14px">Progress lives in this browser's local storage. Export a JSON save to move it to another device or keep a backup.</p>
+      <div class="save-actions">
+        <button class="btn solid" data-act="export">Export save</button>
+        <button class="btn ghost" data-act="import">Import save</button>
+        <input type="file" accept="application/json,.json" data-import hidden>
+        <button class="btn ghost" data-act="reset">${resetArmed ? "Confirm reset" : "Reset progress"}</button>
+        ${resetArmed ? `<button class="btn ghost" data-act="reset-cancel">Cancel</button>` : ""}
+      </div>
+      ${resetArmed ? `<p class="reset-warn">This clears every logged block, gate and mock in this browser. Export first if you want it back.</p>` : ""}
+      <p class="small">Last change: ${lastChange}. Once loaded, the page caches itself for offline use.</p>
+    </section>`;
+}
+
+// ---------- week sheet ----------
+function setBackgroundInert(on){
+  for(const sel of ["main", ".tabs", ".topbar"]) document.querySelector(sel).inert = on;
+}
+function openWeek(n){
+  lastFocus = document.activeElement;
+  openWeekN = n;
+  overrideDraft = false;
+  document.getElementById("sheetWrap").hidden = false;
+  document.body.classList.add("no-scroll");
+  setBackgroundInert(true);
+  renderSheet(n);
+  document.getElementById("weekSheet").focus();
+}
+function closeSheet(){
+  openWeekN = null;
+  overrideDraft = false;
+  document.getElementById("sheetWrap").hidden = true;
+  document.body.classList.remove("no-scroll");
+  setBackgroundInert(false);
+  if(lastFocus && lastFocus.focus) lastFocus.focus();
+  lastFocus = null;
+}
+function renderSheet(n){
+  const w = weekDef(n), s = weekState(n), lock = phaseLocked(phaseOf(n));
+  const disabled = s === "locked";
+  const g = gateState(n);
+  const done = weekDoneCount(n);
+  document.getElementById("sheetBody").innerHTML = `
+    <div class="sheet-head">
+      <div class="sheet-head-text">
+        <p class="label">Phase ${phaseOf(n)} · Week ${n} · ${w.dates}</p>
+        <h2 id="sheetTitle">Week ${n}</h2>
+      </div>
+      <button class="icon-btn" data-act="close-sheet" aria-label="Close week ${n}">✕</button>
+    </div>
+    <p class="week-topics">${w.topics}</p>
+    <p class="week-lab"><span class="label">Lab</span> ${w.lab}</p>
+    ${disabled ? `<div class="notice">Phase ${phaseOf(n)} is locked by the week ${lock.by} gate. Pass that gate, repeat its week, or record an override to open it.</div>` : ""}
+    <div class="week-progress">
+      <div class="row"><span>${done} / 12 blocks</span><span>${weekHours(n)} / 15 h</span></div>
+      <div class="progress"><i style="width:${Math.round(done / 12 * 100)}%"></i></div>
+    </div>
+    ${blockGroupsHtml(n, disabled, false)}
+    ${w.gate ? gateBoxHtml(n, g) : ""}
+    ${w.exam ? `<div class="notice" style="border-color:var(--brass);background:var(--brass-soft)">Exam day: Saturday 17 April 2027. The campaign ends here; the buffer runs to 20 April.</div>` : ""}`;
+}
+function gateBoxHtml(n, g){
+  const def = g.def;
+  const mock = def.mock ? MOCKS.find(m => m.id === def.mock) : null;
+  const statusClass = g.override ? "passed" : g.status;
+  return `<section class="gate-box ${statusClass}">
+    <div class="gate-head"><p class="label">Gate</p><span class="gate-status">${gateStatusLabel(g)}</span></div>
+    <p class="gate-label">${def.label}</p>
+    ${g.at ? `<p class="small">Recorded ${fmtStamp(g.at)}</p>` : ""}
+    ${mock ? `<p class="small">This gate follows Mock ${mock.n} on the Bosses screen.</p>` : ""}
+    ${g.override ? `<div class="override-note"><p class="label">Override · ${fmtStamp(g.override.at)}</p><p>${escapeHtml(g.override.reason)}</p><button class="btn sm ghost" style="margin-top:6px" data-act="override-clear" data-week="${n}">Remove override</button></div>` : ""}
+    ${g.repeated ? `<p class="small">Week repeated${g.repeatedAt ? ` on ${fmtStamp(g.repeatedAt)}` : ""}. The gate can be retried.</p>` : ""}
+    <div class="gate-actions">
+      ${g.status === "pending" && !g.override ? `<button class="btn sm solid" data-act="gate-pass" data-week="${n}">Passed</button><button class="btn sm ghost" data-act="gate-fail" data-week="${n}">Not yet</button>` : ""}
+      ${g.status === "failed" && !g.override ? `<button class="btn sm solid" data-act="gate-repeat" data-week="${n}">Repeat week</button><button class="btn sm ghost" data-act="override-start" data-week="${n}">Override with reason</button>` : ""}
+      ${g.status === "passed" ? `<button class="btn sm ghost" data-act="gate-reset" data-week="${n}">Change</button>` : ""}
+      ${mock ? `<button class="btn sm ghost" data-act="go-bosses">Go to Bosses</button>` : ""}
+    </div>
+    ${overrideDraft && openWeekN === n ? `<form class="override-form" data-override-form="${n}">
+      <label class="field"><span>Why are you moving on without the gate?</span><textarea name="reason" rows="3" required minlength="3" placeholder="e.g. Retook the drill twice, 88% but slow. Moving on and revisiting in week 12."></textarea></label>
+      <div class="row"><button class="btn sm solid" type="submit">Save override</button><button class="btn sm ghost" type="button" data-act="override-cancel">Cancel</button></div>
+    </form>` : ""}
+  </section>`;
+}
+
+// ---------- actions ----------
+function showScreen(name){
+  document.querySelectorAll(".screen").forEach(s => { s.hidden = s.id !== `screen-${name}`; });
+  document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-current", t.dataset.screen === name ? "page" : "false"));
+  render();
+  window.scrollTo(0,0);
+}
+function toast(msg){
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
+}
+function exportSave(){
+  const payload = { app:"ccna-campaign", version:1, exportedAt:new Date().toISOString(), state };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type:"application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `ccna-save-${todayKey()}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+  toast("Save exported.");
+}
+async function importFile(file){
+  if(!file) return;
+  try{
+    const text = await file.text();
+    const data = JSON.parse(text);
+    const imported = data && data.state ? data.state : data;
+    if(!imported || imported.v !== 1 || typeof imported.blocks !== "object" || typeof imported.gates !== "object") throw new Error("shape");
+    state = Object.assign(defaultState(), imported);
+    save();
+    render();
+    toast("Save imported.");
+  }catch(err){
+    toast("That file didn't look like a CCNA save. Nothing changed.");
+  }
+}
+function refocusBlock(id){
+  const scope = openWeekN !== null ? document.getElementById("sheetBody") : document;
+  const el = scope.querySelector(`input[data-block="${id}"]`);
+  if(el) el.focus({ preventScroll:true });
+}
+
+document.addEventListener("click", e => {
+  const tab = e.target.closest(".tab");
+  if(tab){ showScreen(tab.dataset.screen); return; }
+  const el = e.target.closest("[data-act]");
+  if(!el) return;
+  const act = el.dataset.act;
+  const week = el.dataset.week ? Number(el.dataset.week) : null;
+  switch(act){
+    case "open-week": openWeek(week); break;
+    case "close-sheet": closeSheet(); break;
+    case "done-block": {
+      const id = el.dataset.block;
+      const b = WEEKS.flatMap(w => weekBlocks(w.n)).find(x => x.id === id);
+      toggleBlock(id, true);
+      toast(b ? `${b.label} logged. +${BLOCK_TYPES[b.type].xp} XP` : "Block logged.");
+      break;
+    }
+    case "gate-pass": setGate(week, "passed"); break;
+    case "gate-fail": setGate(week, "failed"); break;
+    case "gate-repeat": repeatWeek(week); break;
+    case "gate-reset": {
+      const g = state.gates[week];
+      if(g){ g.status = "pending"; g.at = null; g.override = null; }
+      save(); render(); break;
+    }
+    case "override-start":
+      overrideDraft = true;
+      renderSheet(week);
+      document.querySelector("[data-override-form] textarea")?.focus();
+      break;
+    case "override-cancel": overrideDraft = false; renderSheet(week); break;
+    case "override-clear": {
+      const g = state.gates[week];
+      if(g) delete g.override;
+      save(); render(); toast("Override removed.");
+      break;
+    }
+    case "save-mock": saveMock(el.dataset.mock); break;
+    case "go-bosses": closeSheet(); showScreen("bosses"); break;
+    case "export": exportSave(); break;
+    case "import": document.querySelector("[data-import]").click(); break;
+    case "reset":
+      if(!resetArmed){ resetArmed = true; render(); }
+      else { state = defaultState(); save(); resetArmed = false; render(); toast("Progress reset."); }
+      break;
+    case "reset-cancel": resetArmed = false; render(); break;
+    default: break;
+  }
+});
+
+document.addEventListener("change", async e => {
+  const block = e.target.closest("input[data-block]");
+  if(block){
+    const id = block.dataset.block;
+    toggleBlock(id, block.checked);
+    refocusBlock(id);
+    return;
+  }
+  const repair = e.target.closest("input[data-repair]");
+  if(repair){
+    const rec = state.mocks[repair.dataset.repair] || (state.mocks[repair.dataset.repair] = {});
+    rec.repaired = repair.checked;
+    save(); render();
+    return;
+  }
+  const imp = e.target.closest("input[data-import]");
+  if(imp){
+    await importFile(imp.files[0]);
+    imp.value = "";
+  }
+});
+
+document.addEventListener("submit", e => {
+  const form = e.target.closest("[data-override-form]");
+  if(!form) return;
+  e.preventDefault();
+  const reason = form.querySelector("textarea").value.trim();
+  if(reason.length < 3){ toast("Add a short reason first."); form.querySelector("textarea").focus(); return; }
+  setOverride(Number(form.dataset.overrideForm), reason);
+  overrideDraft = false;
+  toast("Override saved.");
+});
+
+document.addEventListener("keydown", e => {
+  if(e.key === "Escape" && openWeekN !== null) closeSheet();
+});
+
+// ---------- init ----------
+render();
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){
+  navigator.serviceWorker.register("./sw.js").catch(() => {});
+}
+
+// Small debug surface for local checks; it is not used by the interface.
+window.__ccna = {
+  get state(){ return state; },
+  setState(s){ state = Object.assign(defaultState(), s); save(); render(); },
+  derive, weekBlocks, currentWeek, streakInfo, masteryFor, gateState, phaseLocked
+};
+</script>
+</body>
+</html>
